@@ -6,15 +6,19 @@ const cors = require("cors");
 
 const connectDB = require("./config/db");
 
+// Route imports
 const authRoutes = require("./routes/authRoutes");
 const sessionRoutes = require("./routes/sessionRoutes");
+const aiRoutes = require("./routes/aiRoutes");
 
 const app = express();
 
 // Middleware
-app.use(cors({
-  origin: process.env.CLIENT_URL || "http://localhost:5173"
-}));
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
+  })
+);
 
 app.use(express.json({ limit: "10kb" }));
 
@@ -23,7 +27,7 @@ app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
     message: "StudyFlow API is running successfully!",
-    version: "1.0.0"
+    version: "1.0.0",
   });
 });
 
@@ -33,11 +37,14 @@ app.use("/api/auth", authRoutes);
 // Study Session Routes
 app.use("/api/sessions", sessionRoutes);
 
+// AI Analytics Routes
+app.use("/api/ai", aiRoutes);
+
 // Handle Undefined Routes
 app.use((req, res) => {
   res.status(404).json({
     success: false,
-    message: `Route not found: ${req.method} ${req.originalUrl}`
+    message: `Route not found: ${req.method} ${req.originalUrl}`,
   });
 });
 
@@ -47,7 +54,7 @@ app.use((err, req, res, next) => {
 
   res.status(500).json({
     success: false,
-    message: "Internal server error"
+    message: "Internal server error",
   });
 });
 
@@ -61,7 +68,6 @@ const startServer = async () => {
     app.listen(PORT, () => {
       console.log(`StudyFlow server running on port ${PORT}`);
     });
-
   } catch (error) {
     console.error("Server startup failed:", error.message);
     process.exit(1);

@@ -1,15 +1,37 @@
-
 import { useState } from "react";
 import { X, Save } from "lucide-react";
 import api from "../services/api";
+
+// Preserve date-only values without converting them to UTC.
+const getDateValue = (dateValue) => {
+  if (!dateValue) return "";
+
+  if (typeof dateValue === "string") {
+    const dateMatch = dateValue.match(/^\d{4}-\d{2}-\d{2}/);
+
+    if (dateMatch) {
+      return dateMatch[0];
+    }
+  }
+
+  const date = new Date(dateValue);
+
+  if (Number.isNaN(date.getTime())) {
+    return "";
+  }
+
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+};
 
 const EditSessionForm = ({ session, onClose, onSessionUpdated }) => {
   const [formData, setFormData] = useState({
     subject: session.subject || "",
     topic: session.topic || "",
-    studyDate: session.studyDate
-      ? new Date(session.studyDate).toISOString().split("T")[0]
-      : "",
+    studyDate: getDateValue(session.studyDate),
     duration: session.duration || 60,
     reminderTime: session.reminderTime || "18:00",
     status: session.status || "Pending",
@@ -19,18 +41,58 @@ const EditSessionForm = ({ session, onClose, onSessionUpdated }) => {
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+
+    if (error) {
+      setError("");
+    }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
 
-    if (Number(formData.duration) < 1) {
-      setError("Duration must be at least 1 minute.");
+    const subject = formData.subject.trim();
+    const topic = formData.topic.trim();
+    const duration = Number(formData.duration);
+
+    if (subject.length < 2 || subject.length > 100) {
+      setError("Subject must contain between 2 and 100 characters.");
+      return;
+    }
+
+    if (topic.length < 2 || topic.length > 200) {
+      setError("Topic must contain between 2 and 200 characters.");
+      return;
+    }
+
+    if (!Number.isInteger(duration) || duration < 1) {
+      setError("Duration must be a whole number of at least 1 minute.");
+      return;
+    }
+
+    if (duration > 1440) {
+      setError("Duration cannot exceed 1440 minutes.");
+      return;
+    }
+
+    if (!formData.studyDate) {
+      setError("Please select a study date.");
+      return;
+    }
+
+    if (!formData.reminderTime) {
+      setError("Please select a reminder time.");
+      return;
+    }
+
+    if (!["Pending", "Completed"].includes(formData.status)) {
+      setError("Please select a valid session status.");
       return;
     }
 
@@ -38,8 +100,12 @@ const EditSessionForm = ({ session, onClose, onSessionUpdated }) => {
       setLoading(true);
 
       await api.put(`/sessions/${session._id}`, {
-        ...formData,
-        duration: Number(formData.duration),
+        subject,
+        topic,
+        studyDate: formData.studyDate,
+        duration,
+        reminderTime: formData.reminderTime,
+        status: formData.status,
       });
 
       await onSessionUpdated();
@@ -47,6 +113,7 @@ const EditSessionForm = ({ session, onClose, onSessionUpdated }) => {
     } catch (err) {
       setError(
         err.response?.data?.message ||
+          err.message ||
           "Unable to update study session. Please try again."
       );
     } finally {
@@ -73,12 +140,17 @@ const EditSessionForm = ({ session, onClose, onSessionUpdated }) => {
             className="modal-close"
             onClick={onClose}
             aria-label="Close form"
+            disabled={loading}
           >
             <X size={21} />
           </button>
         </div>
 
-        {error && <div className="auth-error">{error}</div>}
+        {error && (
+          <div className="auth-error" role="alert">
+            {error}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">
@@ -88,11 +160,13 @@ const EditSessionForm = ({ session, onClose, onSessionUpdated }) => {
               id="edit-subject"
               name="subject"
               type="text"
+              placeholder="e.g. Mathematics"
               value={formData.subject}
               onChange={handleChange}
               minLength={2}
               maxLength={100}
               required
+              disabled={loading}
             />
           </div>
 
@@ -103,11 +177,13 @@ const EditSessionForm = ({ session, onClose, onSessionUpdated }) => {
               id="edit-topic"
               name="topic"
               type="text"
+              placeholder="e.g. Differential Equations"
               value={formData.topic}
               onChange={handleChange}
               minLength={2}
               maxLength={200}
               required
+              disabled={loading}
             />
           </div>
 
@@ -122,6 +198,7 @@ const EditSessionForm = ({ session, onClose, onSessionUpdated }) => {
                 value={formData.studyDate}
                 onChange={handleChange}
                 required
+                disabled={loading}
               />
             </div>
 
@@ -133,10 +210,12 @@ const EditSessionForm = ({ session, onClose, onSessionUpdated }) => {
                 name="duration"
                 type="number"
                 min="1"
+                max="1440"
                 step="1"
                 value={formData.duration}
                 onChange={handleChange}
                 required
+                disabled={loading}
               />
             </div>
           </div>
@@ -152,6 +231,7 @@ const EditSessionForm = ({ session, onClose, onSessionUpdated }) => {
                 value={formData.reminderTime}
                 onChange={handleChange}
                 required
+                disabled={loading}
               />
             </div>
 
@@ -164,6 +244,7 @@ const EditSessionForm = ({ session, onClose, onSessionUpdated }) => {
                 value={formData.status}
                 onChange={handleChange}
                 required
+                disabled={loading}
               >
                 <option value="Pending">Pending</option>
                 <option value="Completed">Completed</option>

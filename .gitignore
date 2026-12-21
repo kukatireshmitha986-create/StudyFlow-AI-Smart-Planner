@@ -1,9 +1,33 @@
+# Node.js
 node_modules/
+dist/
+.vite/
+coverage/
+
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
-dist/
-.DS_Store
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Logs
 *.log
-coverage/
-.vite/
+npm-debug.log*
+
+# IDE and system files
+.DS_Store
+.vscode/
+.idea/
+
+# Generated files
+*.pyc
+.pytest_cache/
+ml-service/venv/
+ml-service/.pytest_cache/
