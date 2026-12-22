@@ -1,28 +1,46 @@
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState } from "react";
 import api from "../services/api";
 
 const AuthContext = createContext(null);
 
-export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
+const getInitialUser = () => {
+  try {
     const token = localStorage.getItem("studyflow_token");
     const savedUser = localStorage.getItem("studyflow_user");
 
-    if (token && savedUser) {
-      try {
-        setUser(JSON.parse(savedUser));
-      } catch {
-        localStorage.removeItem("studyflow_token");
-        localStorage.removeItem("studyflow_user");
-      }
+    if (!token || !savedUser) {
+      return null;
     }
 
-    setLoading(false);
-  }, []);
+    return JSON.parse(savedUser);
+  } catch (error) {
+    console.error("Unable to restore the saved session:", error);
+
+    localStorage.removeItem("studyflow_token");
+    localStorage.removeItem("studyflow_user");
+
+    return null;
+  }
+};
+
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(getInitialUser);
+  const [loading] = useState(false);
+
+  const saveAuthentication = (token, authenticatedUser) => {
+    if (!token || !authenticatedUser) {
+      throw new Error("Invalid authentication response from server.");
+    }
+
+    localStorage.setItem("studyflow_token", token);
+    localStorage.setItem(
+      "studyflow_user",
+      JSON.stringify(authenticatedUser)
+    );
+
+    setUser(authenticatedUser);
+  };
 
   const login = async (email, password) => {
     const response = await api.post("/auth/login", {
@@ -32,9 +50,7 @@ export const AuthProvider = ({ children }) => {
 
     const { token, user: loggedInUser } = response.data;
 
-    localStorage.setItem("studyflow_token", token);
-    localStorage.setItem("studyflow_user", JSON.stringify(loggedInUser));
-    setUser(loggedInUser);
+    saveAuthentication(token, loggedInUser);
 
     return response.data;
   };
@@ -48,9 +64,29 @@ export const AuthProvider = ({ children }) => {
 
     const { token, user: registeredUser } = response.data;
 
-    localStorage.setItem("studyflow_token", token);
-    localStorage.setItem("studyflow_user", JSON.stringify(registeredUser));
-    setUser(registeredUser);
+    saveAuthentication(token, registeredUser);
+
+    return response.data;
+  };
+
+  const updateProfile = async (name) => {
+    if (!user) {
+      throw new Error("You must be logged in to update your profile.");
+    }
+
+    const response = await api.put("/auth/profile", { name });
+
+    const updatedUser = {
+      ...user,
+      ...response.data.user,
+    };
+
+    localStorage.setItem(
+      "studyflow_user",
+      JSON.stringify(updatedUser)
+    );
+
+    setUser(updatedUser);
 
     return response.data;
   };
@@ -69,6 +105,7 @@ export const AuthProvider = ({ children }) => {
         isAuthenticated: Boolean(user),
         login,
         register,
+        updateProfile,
         logout,
       }}
     >
@@ -77,6 +114,7 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => {
   const context = useContext(AuthContext);
 

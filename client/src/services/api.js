@@ -56,7 +56,8 @@ const request = async (method, endpoint, body = null) => {
     }
 
     throw new Error(
-      "Unable to connect to the server. Please check your connection."
+      "Unable to connect to the server. Please check your connection.",
+      { cause: error }
     );
   }
 };
