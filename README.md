@@ -1,26 +1,26 @@
 # StudyFlow – AI-Powered Smart Study Planner
 
-\<p align="center">
-&#x20; \<strong>Plan Smarter. Stay Consistent. Track Your Progress.\</strong>
-\</p>
+<p align="center">
+  <strong>Plan Smarter. Stay Consistent. Track Your Progress.</strong>
+</p>
 
-\<p align="center">
-&#x20; A full-stack study planning platform that helps students organize learning sessions, monitor academic progress, and build consistent study habits through an intuitive, data-driven workspace.
-\</p>
+<p align="center">
+  A full-stack study planning platform that helps students organize learning sessions, monitor academic progress, and build consistent study habits through an intuitive, data-driven workspace.
+</p>
 
-\<p align="center">
-&#x20; \<a href="[https://study-flow-red-eta.vercel.app/login](https://study-flow-red-eta.vercel.app/login)">Live Application\</a> •
-&#x20; \<a href="[https://studyflow-ml-service.onrender.com/docs](https://studyflow-ml-service.onrender.com/docs)">ML API Documentation\</a> •
-&#x20; \<a href="[https://github.com/kukatireshmitha986-create/StudyFlow-AI-Smart-Planner](https://github.com/kukatireshmitha986-create/StudyFlow-AI-Smart-Planner)">GitHub Repository\</a>
-\</p>
+<p align="center">
+  <a href="https://study-flow-red-eta.vercel.app/login">Live Application</a> •
+  <a href="https://studyflow-ml-service.onrender.com/docs">ML API Documentation</a> •
+  <a href="https://github.com/kukatireshmitha986-create/StudyFlow-AI-Smart-Planner">GitHub Repository</a>
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Frontend-React-blue?style=for-the-badge&logo=react](https://img.shields.io/badge/Frontend-React-blue?style=for-the-badge\&logo=react)" alt="React"/>
-&#x20; \<img src="[https://img.shields.io/badge/Backend-Node.js-green?style=for-the-badge&logo=node.js](https://img.shields.io/badge/Backend-Node.js-green?style=for-the-badge\&logo=node.js)" alt="Node.js"/>
-&#x20; \<img src="[https://img.shields.io/badge/Database-MongoDB-darkgreen?style=for-the-badge&logo=mongodb](https://img.shields.io/badge/Database-MongoDB-darkgreen?style=for-the-badge\&logo=mongodb)" alt="MongoDB"/>
-&#x20; \<img src="[https://img.shields.io/badge/ML-Scikit--learn-orange?style=for-the-badge&logo=scikitlearn](https://img.shields.io/badge/ML-Scikit--learn-orange?style=for-the-badge\&logo=scikitlearn)" alt="Scikit-learn"/>
-&#x20; \<img src="[https://img.shields.io/badge/API-FastAPI-009688?style=for-the-badge&logo=fastapi](https://img.shields.io/badge/API-FastAPI-009688?style=for-the-badge\&logo=fastapi)" alt="FastAPI"/>
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Frontend-React-blue?style=for-the-badge&logo=react" alt="React"/>
+  <img src="https://img.shields.io/badge/Backend-Node.js-green?style=for-the-badge&logo=node.js" alt="Node.js"/>
+  <img src="https://img.shields.io/badge/Database-MongoDB-darkgreen?style=for-the-badge&logo=mongodb" alt="MongoDB"/>
+  <img src="https://img.shields.io/badge/ML-Scikit--learn-orange?style=for-the-badge&logo=scikitlearn" alt="Scikit-learn"/>
+  <img src="https://img.shields.io/badge/API-FastAPI-009688?style=for-the-badge&logo=fastapi" alt="FastAPI"/>
+</p>
 
 ---
 
@@ -36,18 +36,17 @@ The application follows a modular architecture with a React frontend, Node.js an
 
 ## 2. Live Deployment
 
-| Component             | Deployment                                                                                   |
-| --------------------- | -------------------------------------------------------------------------------------------- |
-| Frontend Application  | [Open StudyFlow](https://study-flow-red-eta.vercel.app/login)                                |
-| Backend REST API      | [Backend Service](https://studyflow-backend-qnxc.onrender.com)                               |
-| ML Prediction Service | [ML Service](https://studyflow-ml-service.onrender.com)                                      |
-| ML API Documentation  | [FastAPI Swagger UI](https://studyflow-ml-service.onrender.com/docs)                         |
-| Source Code           | [GitHub Repository](https://github.com/kukatireshmitha986-create/StudyFlow-AI-Smart-Planner) |
+| Component | Deployment |
+|---|---|
+| Frontend Application | [Open StudyFlow](https://study-flow-red-eta.vercel.app/login) |
+| Backend REST API | [Backend Service](https://studyflow-backend-qnxc.onrender.com) |
+| ML Prediction Service | [ML Service](https://studyflow-ml-service.onrender.com) |
+| ML API Documentation | [FastAPI Swagger UI](https://studyflow-ml-service.onrender.com/docs) |
+| Source Code | [GitHub Repository](https://github.com/kukatireshmitha986-create/StudyFlow-AI-Smart-Planner) |
 
 ## 3. Key Features
 
 ### Study Management
-
 - Create, view, update, and delete study sessions.
 - Organize learning activities by subject and topic.
 - Schedule study dates and reminder times.
@@ -55,13 +54,11 @@ The application follows a modular architecture with a React frontend, Node.js an
 - Access only the authenticated user's own sessions.
 
 ### Dashboard
-
 - Centralized overview of study activity.
 - Quick access to important application modules.
 - Visibility into planned and completed sessions.
 
 ### Analytics and Progress Tracking
-
 - Study completion metrics.
 - Subject-wise study analytics.
 - Planned and completed study duration.
@@ -69,13 +66,11 @@ The application follows a modular architecture with a React frontend, Node.js an
 - Data-driven study recommendations.
 
 ### AI Study Assistant
-
 - Rule-based study guidance using available session and analytics data.
 - Quick prompts for daily planning, progress analysis, and consistency improvement.
 - Contextual recommendations based on predefined study-support rules.
 
 ### Productivity and Learning Tools
-
 - Focus timer.
 - Notes management.
 - Quizzes and revision tools.
@@ -84,7 +79,6 @@ The application follows a modular architecture with a React frontend, Node.js an
 - Reports and progress summaries.
 
 ### Motivation and Personalization
-
 - Achievements.
 - Study challenges.
 - Profile management.
@@ -93,18 +87,18 @@ The application follows a modular architecture with a React frontend, Node.js an
 
 ## 4. Technology Stack
 
-| Layer                     | Technologies                        |
-| ------------------------- | ----------------------------------- |
-| Frontend                  | React.js, Vite, JavaScript, CSS     |
-| Backend                   | Node.js, Express.js                 |
-| Database                  | MongoDB, Mongoose                   |
-| Authentication            | JSON Web Tokens (JWT), bcryptjs     |
-| Machine Learning          | Python, scikit-learn, pandas, NumPy |
-| ML API                    | FastAPI, Uvicorn                    |
-| API Testing               | Postman                             |
-| Frontend Deployment       | Vercel                              |
-| Backend and ML Deployment | Render                              |
-| Version Control           | Git and GitHub                      |
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, Vite, JavaScript, CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JSON Web Tokens (JWT), bcryptjs |
+| Machine Learning | Python, scikit-learn, pandas, NumPy |
+| ML API | FastAPI, Uvicorn |
+| API Testing | Postman |
+| Frontend Deployment | Vercel |
+| Backend and ML Deployment | Render |
+| Version Control | Git and GitHub |
 
 ## 5. System Architecture
 
@@ -144,7 +138,7 @@ The application follows a modular architecture with a React frontend, Node.js an
 
 
        SEPARATE ML PROTOTYPE
-       
+
        +-------------------+
        | Python FastAPI    |
        +-------------------+
@@ -167,29 +161,29 @@ StudyFlow uses MongoDB for persistent storage and Mongoose for schema definition
 
 ### User Collection
 
-| Field       | Description                |
-| ----------- | -------------------------- |
-| `_id`       | Unique MongoDB ObjectId    |
-| `name`      | User's name                |
-| `email`     | Unique email address       |
-| `password`  | Hashed password            |
+| Field | Description |
+|---|---|
+| `_id` | Unique MongoDB ObjectId |
+| `name` | User's name |
+| `email` | Unique email address |
+| `password` | Hashed password |
 | `createdAt` | Account creation timestamp |
-| `updatedAt` | Last update timestamp      |
+| `updatedAt` | Last update timestamp |
 
 ### StudySession Collection
 
-| Field          | Description                    |
-| -------------- | ------------------------------ |
-| `_id`          | Unique session identifier      |
-| `subject`      | Subject name                   |
-| `topic`        | Study topic                    |
-| `studyDate`    | Scheduled study date           |
-| `duration`     | Planned duration in minutes    |
-| `reminderTime` | Reminder time in HH\:mm format |
-| `status`       | Pending or Completed           |
-| `user`         | ObjectId reference to User     |
-| `createdAt`    | Record creation timestamp      |
-| `updatedAt`    | Last update timestamp          |
+| Field | Description |
+|---|---|
+| `_id` | Unique session identifier |
+| `subject` | Subject name |
+| `topic` | Study topic |
+| `studyDate` | Scheduled study date |
+| `duration` | Planned duration in minutes |
+| `reminderTime` | Reminder time in HH:mm format |
+| `status` | Pending or Completed |
+| `user` | ObjectId reference to User |
+| `createdAt` | Record creation timestamp |
+| `updatedAt` | Last update timestamp |
 
 ### Database Design Highlights
 
@@ -205,26 +199,26 @@ The backend exposes RESTful endpoints for authentication, study-session manageme
 
 ### Authentication APIs
 
-| Method | Endpoint             | Purpose             |
-| ------ | -------------------- | ------------------- |
-| POST   | `/api/auth/register` | Register a new user |
-| POST   | `/api/auth/login`    | Authenticate a user |
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Authenticate a user |
 
 ### Study Session APIs
 
-| Method | Endpoint            | Purpose                                               |
-| ------ | ------------------- | ----------------------------------------------------- |
-| GET    | `/api/sessions`     | Retrieve all sessions belonging to the logged-in user |
-| POST   | `/api/sessions`     | Create a study session                                |
-| GET    | `/api/sessions/:id` | Retrieve a specific session                           |
-| PUT    | `/api/sessions/:id` | Update a study session                                |
-| DELETE | `/api/sessions/:id` | Delete a study session                                |
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/sessions` | Retrieve all sessions belonging to the logged-in user |
+| POST | `/api/sessions` | Create a study session |
+| GET | `/api/sessions/:id` | Retrieve a specific session |
+| PUT | `/api/sessions/:id` | Update a study session |
+| DELETE | `/api/sessions/:id` | Delete a study session |
 
 ### Analytics API
 
-| Method | Endpoint            | Purpose                               |
-| ------ | ------------------- | ------------------------------------- |
-| GET    | `/api/ai/analytics` | Retrieve personalized study analytics |
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/ai/analytics` | Retrieve personalized study analytics |
 
 **Authorization:** Protected endpoints require a valid JWT Bearer token.
 
@@ -281,7 +275,7 @@ Security and data integrity are important parts of the backend implementation.
 - Required-field validation.
 - Subject and topic length restrictions.
 - Positive integer validation for study duration.
-- Reminder time validation in 24-hour HH\:mm format.
+- Reminder time validation in 24-hour HH:mm format.
 - Environment variables for sensitive configuration.
 - Environment files and secrets excluded from Git version control.
 
@@ -291,13 +285,13 @@ StudyFlow includes an independently deployed machine learning prototype for esti
 
 ### Model Details
 
-| Component     | Implementation         |
-| ------------- | ---------------------- |
-| Model         | RandomForestClassifier |
-| Framework     | scikit-learn           |
-| API Framework | FastAPI                |
-| Deployment    | Render                 |
-| Prediction    | Completion probability |
+| Component | Implementation |
+|---|---|
+| Model | RandomForestClassifier |
+| Framework | scikit-learn |
+| API Framework | FastAPI |
+| Deployment | Render |
+| Prediction | Completion probability |
 
 ### Input Features
 
@@ -332,18 +326,18 @@ StudyFlow includes an independently deployed machine learning prototype for esti
 
 The following primary workflows have been successfully verified against the deployed application:
 
-| Test                            | Observed Result     |
-| ------------------------------- | ------------------- |
-| Backend health check            | Successful          |
-| User login                      | Successful          |
-| Authenticated session retrieval | Successful          |
-| Create study session            | Successful          |
-| Retrieve saved session          | Successful          |
-| Update session status           | Successful          |
-| Delete study session            | Successful          |
-| AI analytics endpoint           | Successful          |
-| ML prediction endpoint          | HTTP 200            |
-| Frontend application pages      | Opened successfully |
+| Test | Observed Result |
+|---|---|
+| Backend health check | Successful |
+| User login | Successful |
+| Authenticated session retrieval | Successful |
+| Create study session | Successful |
+| Retrieve saved session | Successful |
+| Update session status | Successful |
+| Delete study session | Successful |
+| AI analytics endpoint | Successful |
+| ML prediction endpoint | HTTP 200 |
+| Frontend application pages | Opened successfully |
 
 The temporary session created for live CRUD verification was deleted after testing.
 
@@ -534,7 +528,6 @@ Only include screenshots that have actually been added to the repository.
 B.Tech – Artificial Intelligence and Data Science
 
 Areas of Interest:
-
 - Data Analytics
 - Python Programming
 - Machine Learning
@@ -547,4 +540,6 @@ Areas of Interest:
 
 ---
 
-\<p align="center">   \<strong>StudyFlow – Turning Study Plans into Measurable Progress.\</strong> \</p>
+<p align="center">
+  <strong>StudyFlow – Turning Study Plans into Measurable Progress.</strong>
+</p>
