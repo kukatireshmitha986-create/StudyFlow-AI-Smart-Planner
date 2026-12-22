@@ -1,3 +1,7 @@
+
+from pathlib import Path
+
+import joblib
 import pandas as pd
 
 from sklearn.compose import ColumnTransformer
@@ -27,45 +31,37 @@ NUMERIC_FEATURES = [
     "overdue_sessions",
 ]
 
+MODEL_PATH = Path(__file__).resolve().parents[2] / "model.joblib"
+
 
 class StudyCompletionPredictor:
     def __init__(self):
         self.model = None
 
     def train(self, training_data: pd.DataFrame):
-        """Train the model using historical study-session records."""
-
         required_columns = FEATURE_COLUMNS + ["completed"]
-
         missing = set(required_columns) - set(training_data.columns)
 
         if missing:
-            raise ValueError(
-                f"Missing required columns: {sorted(missing)}"
-            )
+            raise ValueError(f"Missing columns: {sorted(missing)}")
 
         if training_data.empty:
             raise ValueError("Training data cannot be empty.")
 
         if training_data["completed"].nunique() < 2:
-            raise ValueError(
-                "Training data must contain both completed and "
-                "not-completed examples."
-            )
+            raise ValueError("Both completion classes are required.")
 
-        if training_data[FEATURE_COLUMNS].isnull().any().any():
-            raise ValueError("Training features cannot contain missing values.")
-
-        numeric_transformer = StandardScaler()
-
-        categorical_transformer = OneHotEncoder(
-            handle_unknown="ignore"
-        )
+        if training_data[required_columns].isnull().any().any():
+            raise ValueError("Training data cannot contain missing values.")
 
         preprocessor = ColumnTransformer(
             transformers=[
-                ("numeric", numeric_transformer, NUMERIC_FEATURES),
-                ("categorical", categorical_transformer, CATEGORICAL_FEATURES),
+                ("numeric", StandardScaler(), NUMERIC_FEATURES),
+                (
+                    "categorical",
+                    OneHotEncoder(handle_unknown="ignore"),
+                    CATEGORICAL_FEATURES,
+                ),
             ]
         )
 
@@ -75,10 +71,11 @@ class StudyCompletionPredictor:
                 (
                     "classifier",
                     RandomForestClassifier(
-                        n_estimators=100,
+                        n_estimators=200,
                         max_depth=8,
-                        random_state=42,
+                        min_samples_leaf=2,
                         class_weight="balanced",
+                        random_state=42,
                     ),
                 ),
             ]
@@ -91,9 +88,22 @@ class StudyCompletionPredictor:
 
         return self
 
-    def predict(self, student_data: dict):
-        """Estimate the probability of completing a study session."""
+    def save(self):
+        if self.model is None:
+            raise RuntimeError("Train the model before saving.")
 
+        joblib.dump(self.model, MODEL_PATH)
+
+    def load(self):
+        if not MODEL_PATH.exists():
+            raise FileNotFoundError(
+                f"Trained model not found: {MODEL_PATH}"
+            )
+
+        self.model = joblib.load(MODEL_PATH)
+        return self
+
+    def predict(self, student_data: dict):
         if self.model is None:
             raise RuntimeError("Model has not been trained yet.")
 
@@ -105,15 +115,10 @@ class StudyCompletionPredictor:
         if input_data.isnull().any().any():
             raise ValueError("Prediction input cannot contain missing values.")
 
-        probabilities = self.model.predict_proba(input_data)[0]
-
+        probability = self.model.predict_proba(input_data)[0]
         classes = list(self.model.named_steps["classifier"].classes_)
 
-        completed_index = classes.index(1)
-
-        completion_probability = float(
-            probabilities[completed_index]
-        )
+        completion_probability = float(probability[classes.index(1)])
 
         return {
             "completion_probability": round(

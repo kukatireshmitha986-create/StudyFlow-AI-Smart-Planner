@@ -1,17 +1,28 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from app.services.prediction_service import StudyCompletionPredictor
+from app.services.training_data import generate_training_data
+
+
+predictor = StudyCompletionPredictor()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    training_data = generate_training_data(rows=1000)
+    predictor.train(training_data)
+    yield
 
 
 app = FastAPI(
     title="StudyFlow AI - ML Service",
     description="Intelligent study planning and learning analytics API.",
     version="1.0.0",
+    lifespan=lifespan,
 )
-
-
-predictor = StudyCompletionPredictor()
 
 
 class StudyPredictionInput(BaseModel):
@@ -39,7 +50,8 @@ def health_check():
         "success": True,
         "status": "healthy",
         "service": "StudyFlow AI ML Service",
-        "version": "1.0.0",
+        "model": "trained",
+        "training_data": "synthetic",
     }
 
 
@@ -53,12 +65,15 @@ def predict_completion(data: StudyPredictionInput):
 
     try:
         result = predictor.predict(data.model_dump())
-
         return {
             "success": True,
             "data": result,
+            "model_info": {
+                "type": "RandomForestClassifier",
+                "training_data": "synthetic",
+                "production_ready": False,
+            },
         }
-
     except RuntimeError:
         raise HTTPException(
             status_code=503,
