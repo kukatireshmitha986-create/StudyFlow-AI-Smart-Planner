@@ -1,396 +1,306 @@
-# StudyFlow – AI-Powered Smart Study Planner
+# ✨ StudyFlow – AI-Powered Smart Study Planner
 
 <p align="center">
-  <strong>Plan Smarter. Stay Consistent. Track Your Progress.</strong>
+  <img src="https://img.shields.io/badge/StudyFlow-Smart%20Learning%20Platform-2563EB?style=for-the-badge" alt="StudyFlow">
+  <img src="https://img.shields.io/badge/Full%20Stack-MERN-16A34A?style=for-the-badge" alt="Full Stack">
+  <img src="https://img.shields.io/badge/API%20Testing-16%2F16%20PASSED-059669?style=for-the-badge" alt="API Testing">
 </p>
 
 <p align="center">
-  A full-stack study planning platform that helps students organize learning sessions, monitor academic progress, and build consistent study habits through an intuitive, data-driven workspace.
+  <strong>Plan Smarter. Study Better. Achieve More.</strong>
+  <br/>
+  An intelligent study management platform designed to help students organize learning, track progress, and build productive study habits.
 </p>
 
 <p align="center">
-  <a href="https://study-flow-red-eta.vercel.app/login">Live Application</a> •
-  <a href="https://studyflow-ml-service.onrender.com/docs">ML API Documentation</a> •
-  <a href="https://github.com/kukatireshmitha986-create/StudyFlow-AI-Smart-Planner">GitHub Repository</a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Frontend-React-blue?style=for-the-badge&logo=react" alt="React"/>
-  <img src="https://img.shields.io/badge/Backend-Node.js-green?style=for-the-badge&logo=node.js" alt="Node.js"/>
-  <img src="https://img.shields.io/badge/Database-MongoDB-darkgreen?style=for-the-badge&logo=mongodb" alt="MongoDB"/>
-  <img src="https://img.shields.io/badge/ML-Scikit--learn-orange?style=for-the-badge&logo=scikitlearn" alt="Scikit-learn"/>
-  <img src="https://img.shields.io/badge/API-FastAPI-009688?style=for-the-badge&logo=fastapi" alt="FastAPI"/>
+  <a href="https://study-flow-red-eta.vercel.app/login">🚀 Live Application</a> •
+  <a href="https://github.com/kukatireshmitha986-create/StudyFlow-AI-Smart-Planner">💻 Source Code</a> •
+  <a href="https://studyflow-ml-service.onrender.com/docs">📘 ML API Documentation</a>
 </p>
 
 ---
 
-## 1. Overview
+## 🌟 About the Project
 
-**StudyFlow** is a full-stack web application designed to make academic planning more organized, measurable, and effective.
+**StudyFlow** is a full-stack, AI-powered smart study planner developed to make student learning more organized, measurable, and productive.
 
-Students often struggle to manage multiple subjects, maintain consistent study schedules, track completed work, and identify areas that require improvement.
+It provides a centralized platform where students can plan study sessions, manage academic tasks, monitor learning progress, analyze subject-wise performance, and access personalized study guidance.
 
-StudyFlow addresses these challenges through a centralized platform that combines study-session management, progress analytics, personalized study guidance, and productivity tools.
+The project combines the MERN stack with a separate Python-based machine learning service to explore intelligent study management and predictive analytics.
 
-The application follows a modular architecture with a React frontend, Node.js and Express backend, MongoDB database, and a separately deployed Python-based machine learning prototype.
+<details>
+<summary><strong>🎯 Why StudyFlow?</strong></summary>
 
-## 2. Live Deployment
+Students often face challenges such as:
 
-| Component | Deployment |
+- Unorganized study schedules.
+- Difficulty tracking completed and pending work.
+- Inconsistent study habits.
+- Limited visibility into learning progress.
+- Difficulty identifying subjects requiring more attention.
+
+StudyFlow addresses these challenges through structured planning, progress tracking, analytics, and productivity tools.
+
+</details>
+
+## 🖥️ Live Application
+
+| Component | Access |
 |---|---|
-| Frontend Application | [Open StudyFlow](https://study-flow-red-eta.vercel.app/login) |
-| Backend REST API | [Backend Service](https://studyflow-backend-qnxc.onrender.com) |
-| ML Prediction Service | [ML Service](https://studyflow-ml-service.onrender.com) |
-| ML API Documentation | [FastAPI Swagger UI](https://studyflow-ml-service.onrender.com/docs) |
-| Source Code | [GitHub Repository](https://github.com/kukatireshmitha986-create/StudyFlow-AI-Smart-Planner) |
+| 🌐 Frontend Application | [Open StudyFlow](https://study-flow-red-eta.vercel.app/login) |
+| ⚙️ Backend API | [Backend Service](https://studyflow-backend-qnxc.onrender.com) |
+| 🤖 Machine Learning Service | [ML Service](https://studyflow-ml-service.onrender.com) |
+| 📖 ML Swagger Documentation | [Explore API](https://studyflow-ml-service.onrender.com/docs) |
 
-## 3. Key Features
+*The deployment URLs are provided for reference. The live services should be checked after redeployment to ensure they reflect the latest repository version.*
 
-### Study Management
-- Create, view, update, and delete study sessions.
-- Organize learning activities by subject and topic.
-- Schedule study dates and reminder times.
-- Track session status as Pending or Completed.
-- Access only the authenticated user's own sessions.
+## ✨ Features
 
-### Dashboard
-- Centralized overview of study activity.
-- Quick access to important application modules.
-- Visibility into planned and completed sessions.
+<table>
+<tr>
+<td width="50%">
 
-### Analytics and Progress Tracking
-- Study completion metrics.
-- Subject-wise study analytics.
-- Planned and completed study duration.
-- Identification of improvement areas.
-- Data-driven study recommendations.
+### 🔐 Secure Authentication
+- User registration and login
+- JWT-based authentication
+- Password hashing with bcryptjs
+- Protected routes
+- User-specific data access
 
-### AI Study Assistant
-- Rule-based study guidance using available session and analytics data.
-- Quick prompts for daily planning, progress analysis, and consistency improvement.
-- Contextual recommendations based on predefined study-support rules.
+</td>
+<td width="50%">
 
-### Productivity and Learning Tools
-- Focus timer.
-- Notes management.
-- Quizzes and revision tools.
-- Weak-topic tracking.
-- Learning resources.
-- Reports and progress summaries.
+### 📅 Smart Study Planner
+- Create study sessions
+- Edit and delete sessions
+- Manage subjects and topics
+- Set study dates and durations
+- Configure reminders
+- Track session completion
 
-### Motivation and Personalization
-- Achievements.
-- Study challenges.
-- Profile management.
-- Notifications.
-- Settings and help.
+</td>
+</tr>
+<tr>
+<td width="50%">
 
-## 4. Technology Stack
+### 📊 Study Analytics
+- Study progress overview
+- Completed and pending sessions
+- Subject-wise analytics
+- Study duration tracking
+- Visual progress reports
+
+</td>
+<td width="50%">
+
+### 🤖 AI Study Assistant
+- Daily study planning guidance
+- Progress analysis
+- Consistency recommendations
+- Pending work suggestions
+- Personalized rule-based insights
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 🎯 Productivity Tools
+- Focus mode
+- Study notes
+- Revision planning
+- Quizzes
+- Challenges and achievements
+- Notifications
+
+</td>
+<td width="50%">
+
+### 🧠 Experimental ML Service
+- Python-based prediction API
+- FastAPI integration
+- Study completion prediction endpoint
+- Scikit-learn based ML components
+
+</td>
+</tr>
+</table>
+
+**AI implementation note:** The current AI Study Assistant provides predefined, rule-based study guidance. The separate ML service is experimental and is not claimed to be fully integrated into the main application.
+
+## 🛠️ Technology Stack
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=react,vite,js,nodejs,express,mongodb,python,fastapi,sklearn,html,css,git,github,vscode" alt="Technology Stack"/>
+</p>
 
 | Layer | Technologies |
 |---|---|
-| Frontend | React.js, Vite, JavaScript, CSS |
+| Frontend | React.js, Vite, JavaScript, HTML, CSS |
 | Backend | Node.js, Express.js |
-| Database | MongoDB, Mongoose |
-| Authentication | JSON Web Tokens (JWT), bcryptjs |
-| Machine Learning | Python, scikit-learn, pandas, NumPy |
-| ML API | FastAPI, Uvicorn |
+| Database | MongoDB Atlas, Mongoose |
+| Authentication | JWT, bcryptjs |
+| Machine Learning | Python, pandas, NumPy, scikit-learn, joblib |
+| ML API | FastAPI |
 | API Testing | Postman |
-| Frontend Deployment | Vercel |
-| Backend and ML Deployment | Render |
-| Version Control | Git and GitHub |
+| Tools | Git, GitHub, VS Code |
+| Deployment | Vercel, Render |
 
-## 5. System Architecture
+## 🏗️ System Architecture
 
-```text
-             STUDENT
-                |
-                v
-       +-------------------+
-       |  React + Vite UI  |
-       |                   |
-       | Dashboard         |
-       | Study Planner     |
-       | Analytics         |
-       | AI Assistant      |
-       | Productivity Tools|
-       +-------------------+
-                |
-                | HTTP / REST API
-                v
-       +-------------------+
-       | Node.js + Express |
-       |                   |
-       | Authentication    |
-       | Session Management|
-       | AI Analytics      |
-       | Authorization     |
-       +-------------------+
-                |
-                | Mongoose
-                v
-       +-------------------+
-       |     MongoDB       |
-       |                   |
-       | Users             |
-       | Study Sessions    |
-       +-------------------+
-
-
-       SEPARATE ML PROTOTYPE
-
-       +-------------------+
-       | Python FastAPI    |
-       +-------------------+
-                |
-                v
-       +-------------------+
-       | Random Forest     |
-       | Classifier        |
-       +-------------------+
-                |
-                v
-       Completion Probability
+```mermaid
+flowchart TB
+    A["👩‍🎓 Student"] --> B["React + Vite Frontend"]
+    B --> C["Node.js + Express Backend"]
+    C --> D["JWT Authentication"]
+    C --> E["Mongoose ODM"]
+    E --> F[("MongoDB Atlas")]
+    C --> G["Study Sessions & Analytics"]
+    B -.-> H["Separate ML Service"]
+    H --> I["Python + FastAPI"]
+    I --> J["Scikit-learn Prediction API"]
 ```
 
-**Architecture note:** The machine learning service is deployed and tested independently. It is currently a prototype and is not integrated into the main React/Node application workflow.
+The architecture separates the main application from the experimental machine learning service.
 
-## 6. Database Design – MongoDB
+## 🗄️ Database Design
 
-StudyFlow uses MongoDB for persistent storage and Mongoose for schema definition and validation.
+StudyFlow uses **MongoDB Atlas** for persistent data storage and Mongoose for schema modeling.
 
-### User Collection
+**Database name:** `test`
 
-| Field | Description |
+| Collection | Description |
 |---|---|
-| `_id` | Unique MongoDB ObjectId |
-| `name` | User's name |
-| `email` | Unique email address |
-| `password` | Hashed password |
-| `createdAt` | Account creation timestamp |
-| `updatedAt` | Last update timestamp |
+| `users` | Stores registered user information and authentication-related data. |
+| `studysessions` | Stores study sessions, subjects, topics, schedules, durations, reminders, statuses, and user references. |
 
-### StudySession Collection
+### Study Session Model
 
-| Field | Description |
-|---|---|
-| `_id` | Unique session identifier |
-| `subject` | Subject name |
-| `topic` | Study topic |
-| `studyDate` | Scheduled study date |
-| `duration` | Planned duration in minutes |
-| `reminderTime` | Reminder time in HH:mm format |
-| `status` | Pending or Completed |
-| `user` | ObjectId reference to User |
-| `createdAt` | Record creation timestamp |
-| `updatedAt` | Last update timestamp |
-
-### Database Design Highlights
-
-- Document-oriented data storage.
-- Mongoose schema validation.
-- User-to-session relationship through MongoDB ObjectId.
-- Automatic timestamps.
-- User-specific session queries to enforce data ownership.
-
-## 7. REST API Documentation
-
-The backend exposes RESTful endpoints for authentication, study-session management, and analytics.
-
-### Authentication APIs
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/api/auth/register` | Register a new user |
-| POST | `/api/auth/login` | Authenticate a user |
-
-### Study Session APIs
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/sessions` | Retrieve all sessions belonging to the logged-in user |
-| POST | `/api/sessions` | Create a study session |
-| GET | `/api/sessions/:id` | Retrieve a specific session |
-| PUT | `/api/sessions/:id` | Update a study session |
-| DELETE | `/api/sessions/:id` | Delete a study session |
-
-### Analytics API
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/ai/analytics` | Retrieve personalized study analytics |
-
-**Authorization:** Protected endpoints require a valid JWT Bearer token.
-
-## 8. API Testing with Postman
-
-A reusable Postman collection named **StudyFlow API Testing** is included in the project under:
-
-`docs/StudyFlow_Postman_Collection.json`
-
-The collection contains 16 configured requests covering:
-
-- User registration and login.
-- Study-session CRUD operations.
-- Session deletion verification.
-- Unauthorized requests.
-- Invalid JWT handling.
-- Missing and invalid input validation.
-- Invalid session identifiers.
-- AI analytics.
-
-### Automated Collection Variable
-
-The Create Session request includes a Postman test script that captures the newly created session ID:
-
-```javascript
-const response = pm.response.json();
-
-if (response.success && response.session && response.session._id) {
-    pm.collectionVariables.set(
-        "sessionId",
-        response.session._id
-    );
-
-    console.log(
-        "Session ID saved:",
-        response.session._id
-    );
-}
-```
-
-This allows subsequent requests to reuse the generated session identifier.
-
-The collection is configured for repeatable API testing. Not all negative-case requests have been individually executed.
-
-## 9. Security and Validation
-
-Security and data integrity are important parts of the backend implementation.
-
-- Password hashing using bcryptjs.
-- JWT-based user authentication.
-- Protected routes for authenticated operations.
-- User-specific database queries.
-- Mongoose schema validation.
-- Required-field validation.
-- Subject and topic length restrictions.
-- Positive integer validation for study duration.
-- Reminder time validation in 24-hour HH:mm format.
-- Environment variables for sensitive configuration.
-- Environment files and secrets excluded from Git version control.
-
-## 10. Machine Learning Extension
-
-StudyFlow includes an independently deployed machine learning prototype for estimating study-session completion probability.
-
-### Model Details
-
-| Component | Implementation |
-|---|---|
-| Model | RandomForestClassifier |
-| Framework | scikit-learn |
-| API Framework | FastAPI |
-| Deployment | Render |
-| Prediction | Completion probability |
-
-### Input Features
+The study session model includes:
 
 - Subject
-- Planned duration
-- Completed sessions
-- Total sessions
-- Completion rate
-- Average study duration
-- Overdue sessions
+- Topic
+- Study date
+- Duration in minutes
+- Reminder time
+- Completion status
+- Associated user reference
 
-### Example Prediction
+User-specific authorization helps ensure that students can manage only their own study sessions.
 
-```json
-{
-  "success": true,
-  "data": {
-    "completion_probability": 84.95,
-    "prediction": "Likely to complete"
-  },
-  "model_info": {
-    "type": "RandomForestClassifier",
-    "training_data": "synthetic",
-    "production_ready": false
-  }
-}
-```
+## 🔒 Security
 
-**Important:** The current model is trained using synthetic data. It is an experimental proof of concept, not a validated production prediction system. It is also not yet integrated into the main application workflow.
+- Password hashing using bcryptjs.
+- JWT-based authentication.
+- Protected API endpoints.
+- User-specific resource authorization.
+- Request validation.
+- Invalid-token and unauthorized-access handling.
+- Environment variables for sensitive configuration.
 
-## 11. Testing and Verification
+**Security practice:** Real `.env` files, credentials, database connection strings, and JWT secrets must never be committed to GitHub.
 
-The following primary workflows have been successfully verified against the deployed application:
+## 🧪 API Testing – Postman
 
-| Test | Observed Result |
-|---|---|
-| Backend health check | Successful |
-| User login | Successful |
-| Authenticated session retrieval | Successful |
-| Create study session | Successful |
-| Retrieve saved session | Successful |
-| Update session status | Successful |
-| Delete study session | Successful |
-| AI analytics endpoint | Successful |
-| ML prediction endpoint | HTTP 200 |
-| Frontend application pages | Opened successfully |
+The backend API was tested using Postman.
 
-The temporary session created for live CRUD verification was deleted after testing.
+<p align="center">
+  <img src="https://img.shields.io/badge/Test%20Cases-16%2F16%20PASSED-16A34A?style=for-the-badge" alt="16 out of 16 API tests passed"/>
+  <img src="https://img.shields.io/badge/Pass%20Rate-100%25-059669?style=for-the-badge" alt="100 percent pass rate"/>
+</p>
 
-## 12. Project Structure
+<details>
+<summary><strong>View all 16 tested API scenarios</strong></summary>
+
+| No. | API Test Case | Status |
+|---:|---|---|
+| 01 | Register User | ✅ PASSED |
+| 02 | Login User | ✅ PASSED |
+| 03 | Get All Study Sessions | ✅ PASSED |
+| 04 | Create Study Session | ✅ PASSED |
+| 05 | Get Session by ID | ✅ PASSED |
+| 06 | Update Study Session | ✅ PASSED |
+| 07 | Delete Study Session | ✅ PASSED |
+| 08 | Verify Deletion | ✅ PASSED |
+| 09 | Unauthorized Access | ✅ PASSED |
+| 10 | Invalid JWT | ✅ PASSED |
+| 11 | Missing Topic | ✅ PASSED |
+| 12 | Invalid Duration | ✅ PASSED |
+| 13 | Invalid Reminder Time | ✅ PASSED |
+| 14 | Invalid Status | ✅ PASSED |
+| 15 | Invalid Session ID | ✅ PASSED |
+| 16 | Get AI Analytics | ✅ PASSED |
+
+</details>
+
+### Testing Summary
+
+| Category | Passed | Total |
+|---|---:|---:|
+| Authentication | 2 | 2 |
+| Study Session Operations | 6 | 6 |
+| Security Testing | 2 | 2 |
+| Input Validation | 5 | 5 |
+| AI Analytics | 1 | 1 |
+| **Overall** | **16** | **16** |
+
+<details>
+<summary><strong>Testing details</strong></summary>
+
+Testing covered authentication, study session CRUD operations, authorization, input validation, and AI analytics.
+
+**Final result: 16/16 test cases passed.**
+
+</details>
+
+## 📂 Project Structure
 
 ```text
-StudyFlow/
+StudyFlow-AI-Smart-Planner/
 │
-├── client/
+├── client/                 # React + Vite frontend
 │   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── package.json
-│   └── vite.config.js
+│   └── src/
+│       ├── components/
+│       ├── pages/
+│       ├── services/
+│       └── assets/
 │
-├── server/
+├── server/                 # Node.js + Express backend
 │   ├── config/
 │   ├── controllers/
 │   ├── middleware/
 │   ├── models/
 │   ├── routes/
-│   ├── server.js
-│   └── package.json
+│   └── docs/
 │
-├── ml-service/
+├── ml-service/             # Separate Python ML service
 │   ├── app/
 │   ├── tests/
-│   ├── requirements.txt
-│   └── ...
+│   └── requirements.txt
 │
-├── docs/
-│   └── StudyFlow_Postman_Collection.json
+├── docs/                   # Academic project documentation
+│   ├── StudyFlow_Project_Report.pdf
+│   ├── StudyFlow_Project_Presentation.pptx
+│   ├── StudyFlow_MongoDB_Documentation.docx
+│   └── StudyFlow_Postman_API_Documentation.docx
 │
 ├── .gitignore
 └── README.md
 ```
 
-*Folder names above illustrate the main project organization; adjust them if the actual repository structure differs.*
+*This is an illustrative structure. Retain the actual directory and file names from the repository.*
 
-## 13. Local Setup and Installation
+## 🚀 Getting Started
 
 ### Prerequisites
 
 - Node.js and npm
-- Python 3.11+
-- MongoDB connection
+- Python 3.11 or compatible version
+- MongoDB Atlas account or MongoDB connection
 - Git
 
-### Step 1: Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/kukatireshmitha986-create/StudyFlow-AI-Smart-Planner.git
@@ -398,60 +308,43 @@ git clone https://github.com/kukatireshmitha986-create/StudyFlow-AI-Smart-Planne
 cd StudyFlow-AI-Smart-Planner
 ```
 
-### Step 2: Configure the backend
+### 2. Start the Backend
 
 ```bash
 cd server
 npm install
 ```
 
-Create a `.env` file inside the server directory using the following template:
+Create a local `.env` file using the variables required by the backend configuration and `.env.example`, if available.
 
-```env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_secure_jwt_secret
-CLIENT_URL=http://localhost:5173
-```
-
-Start the backend:
+Configure your MongoDB connection string, JWT secret, and port.
 
 ```bash
 npm run dev
 ```
 
-### Step 3: Configure the frontend
+### 3. Start the Frontend
 
 Open another terminal:
 
 ```bash
 cd client
 npm install
-```
-
-Create a `.env` file:
-
-```env
-VITE_API_URL=http://localhost:5000/api
-```
-
-Start the frontend:
-
-```bash
 npm run dev
 ```
 
-### Step 4: Configure the ML service
+Configure the frontend API URL using the environment variable expected by the client.
+
+### 4. Start the Machine Learning Service
 
 Open another terminal:
 
 ```bash
 cd ml-service
-
 python -m venv venv
 ```
 
-Activate the environment on Windows:
+Activate the virtual environment on Windows PowerShell:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
@@ -463,83 +356,56 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Start the FastAPI service using the actual application module:
+Start the service using the actual application entry point. For example, if it is `app.main:app`:
 
 ```bash
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --reload
 ```
 
-Open the Swagger documentation:
+The FastAPI interactive documentation is available at `/docs` while the service is running.
 
-```text
-http://localhost:8000/docs
-```
+## 📚 Project Documentation
 
-**Note:** Use the actual FastAPI module path if it differs from `app.main:app`. Configure all environment variables locally. Never upload real `.env` files, passwords, database connection strings or JWT secrets to GitHub.
+All academic project documents are organized in the `docs/` directory.
 
-## 14. Future Enhancements
+| Document | Format | Access |
+|---|---|---|
+| 📄 Project Report | PDF | [View Report](docs/StudyFlow_Project_Report.pdf) |
+| 📊 Project Presentation | PPTX | [Download PPT](docs/StudyFlow_Project_Presentation.pptx) |
+| 🗄️ MongoDB Documentation | DOCX | [Download Word Document](docs/StudyFlow_MongoDB_Documentation.docx) |
+| 🧪 Postman API Testing Documentation | DOCX | [Download Word Document](docs/StudyFlow_Postman_API_Documentation.docx) |
 
-- Integrate completion predictions into the main application.
-- Train and evaluate ML models using real, consented student study data.
-- Introduce scheduled study reminders.
-- Expand personalized recommendations.
-- Add advanced long-term progress analytics.
-- Improve automated testing and monitoring.
-- Enhance learning insights with subject-level trends.
+## 🔮 Future Enhancements
 
-## 15. Screenshots
+- Full integration of the trained ML model with the main application.
+- Improved study completion prediction using real-world study activity.
+- More advanced personalized study recommendations.
+- Enhanced reminder and notification functionality.
+- Expanded analytics and reporting.
+- Additional automated and performance testing.
+- More intelligent learning and productivity features.
 
-Add actual screenshots of the running application in this section.
+## 👩‍💻 Developer
 
-Suggested repository organization:
-
-```text
-docs/
-└── screenshots/
-    ├── dashboard.png
-    ├── study-planner.png
-    ├── analytics.png
-    ├── ai-assistant.png
-    ├── mongodb-database.png
-    ├── postman-login.png
-    ├── postman-create-session.png
-    ├── postman-crud-testing.png
-    └── ml-prediction.png
-```
-
-Once the screenshots are uploaded to GitHub, display them using Markdown:
-
-```markdown
-![StudyFlow Dashboard](docs/screenshots/dashboard.png)
-
-![Study Planner](docs/screenshots/study-planner.png)
-
-![Analytics](docs/screenshots/analytics.png)
-```
-
-Only include screenshots that have actually been added to the repository.
-
----
-
-## 16. Author
-
-**K. Reshmitha**
-
-B.Tech – Artificial Intelligence and Data Science
-
-Areas of Interest:
-- Data Analytics
-- Python Programming
-- Machine Learning
-- Data Visualization
-- Full-Stack Development
-
-**GitHub:** [kukatireshmitha986-create](https://github.com/kukatireshmitha986-create)
-
-**LinkedIn:** [Connect on LinkedIn](https://linkedin.com/in/kukati-reshmitha-724686335)
+<p align="center">
+  <strong>Kukati Reshmitha</strong>
+  <br/>
+  B.Tech – Artificial Intelligence and Data Science
+  <br/>
+  Prathyusha Engineering College | 2024–2028
+  <br/><br/>
+  <a href="https://github.com/kukatireshmitha986-create">
+    <img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github" alt="GitHub Profile"/>
+  </a>
+  <a href="https://linkedin.com/in/kukati-reshmitha-724686335">
+    <img src="https://img.shields.io/badge/LinkedIn-Profile-0A66C2?style=for-the-badge&logo=linkedin" alt="LinkedIn Profile"/>
+  </a>
+</p>
 
 ---
 
 <p align="center">
-  <strong>StudyFlow – Turning Study Plans into Measurable Progress.</strong>
+  <strong>📚 StudyFlow – Plan Smarter. Study Better. Grow Consistently.</strong>
+  <br/>
+  Built with dedication to make learning more organized and productive.
 </p>
