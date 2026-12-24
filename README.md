@@ -366,14 +366,16 @@ The FastAPI interactive documentation is available at `/docs` while the service 
 
 ## 📚 Project Documentation
 
-All academic project documents are organized in the `docs/` directory.
+All academic project documents are organized in the [`docs/`](docs/) directory.
 
-| Document | Format | Access |
+| **Document** | **Format** | **Access** |
 |---|---|---|
 | 📄 Project Report | PDF | [View Report](docs/StudyFlow_Project_Report.pdf) |
 | 📊 Project Presentation | PPTX | [Download PPT](docs/StudyFlow_Project_Presentation.pptx) |
-| 🗄️ MongoDB Documentation | DOCX | [Download Word Document](docs/StudyFlow_MongoDB_Documentation.docx) |
-| 🧪 Postman API Testing Documentation | DOCX | [Download Word Document](docs/StudyFlow_Postman_API_Documentation.docx) |
+| 🗄️ MongoDB Documentation | PDF | [View PDF](docs/StudyFlow_MongoDB_Documentation.pdf) |
+| 🧪 Postman API Testing Documentation | PDF | [View PDF](docs/StudyFlow_Postman_API_Documentation.pdf) |
+
+**Repository:** [StudyFlow – AI-Powered Smart Study Planner](https://github.com/kukatireshmitha986-create/StudyFlow-AI-Smart-Planner)
 
 ## 🔮 Future Enhancements
 
